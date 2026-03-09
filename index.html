@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Line Dashboard Numérico Ultra Pro</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <h2 style="margin:0;">Dashboard Line Pro</h2>
+        <div class="view-controls">
+<button class="btn btn-ui active" id="btn-grid" onclick="changeLayout('grid')">
+    <div class="bi bi-grid-3x3-gap"></div> Grid
+</button>
+
+<button class="btn btn-ui" id="btn-list" onclick="changeLayout('list')">
+    <div class="bi bi-list-ul"></div> Lista
+</button>
+            <div style="width: 1px; background: var(--border); margin: 0 5px;"></div>
+            <button class="btn btn-ui" onclick="toggleMainPanel()">Ocultar Filtros</button>
+        </div>
+    </div>
+
+    <div class="main-controls" id="mainControls">
+        <div class="row">
+            <input type="number" id="start" placeholder="Início" value="1" style="width: 70px;">
+            <input type="number" id="end" placeholder="Fim" value="20" style="width: 70px;">
+            
+            <div class="custom-select" id="filterSelect">
+                <div class="select-btn">Todos os Números</div>
+                <div class="select-options">
+                    <div class="option" data-value="all">Todos os Números</div>
+                    <div class="option" data-value="prime">Apenas Primos</div>
+                    <div class="option" data-value="notPrime">Não Primos</div>
+                    <div class="option" data-value="even">Apenas Pares</div>
+                    <div class="option" data-value="odd">Apenas Ímpares</div>
+                </div>
+                <input type="hidden" id="filterType" value="all">
+            </div>
+
+            <input type="text" id="newFunc" placeholder="Adicionar f(x)... Ex: x + 1" style="flex: 1;">
+            <button class="btn btn-add-func" onclick="addFunctionToList()">+ Função</button>
+            <button class="btn btn-add-dash" onclick="gerarDashboard()">GERAR DASHBOARD</button>
+        </div>
+        
+        <div id="pending-functions"></div>
+    </div>
+
+    <div id="dashboards" class="grid-layout"></div>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>
